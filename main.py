@@ -8,6 +8,11 @@ check-in keeps the shared streak alive, so neither wants to be the one who
 breaks it -- more daily check-ins -- and both mint the badge together --
 more badge mints. It builds on AgentQuest's existing badges and check-ins,
 changing the check-in flow rather than replacing the product.
+
+Candidates weighed (weekly streak badge, progress bar to next badge,
+hidden bonus badge in the check-in flow, referral badge tier): the shared
+streak won because its cause -- mutual accountability -- is the most
+plausible driver of daily returns, and it is the simplest single idea.
 """
 
 import os
@@ -20,6 +25,8 @@ SENTENCE = (
 
 def main() -> None:
     text = SENTENCE.strip()
+    if not text:
+        raise ValueError("sentence must not be only whitespace")
     if not 1 <= len(text) <= 240:
         raise ValueError(f"sentence must be 1-240 chars, got {len(text)}")
     if text.count(".") != 1:
